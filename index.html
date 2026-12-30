@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eInfochips Virtual Experience Zone</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css?v=2">
+    <link rel="stylesheet" href="TemplateData/style.css?v=3">
   </head>
   <body>
     <div id="unity-container">
@@ -17,7 +17,6 @@
         <div id="loading-text">Loading&hellip; 0%</div>
       </div>
       <div id="unity-warning"></div>
-      <button id="unity-fullscreen-button" aria-label="Fullscreen"></button>
     </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -48,18 +47,6 @@
         showBanner: unityShowBanner,
       };
 
-      const container = document.getElementById("unity-container");
-      const fullscreen = document.getElementById("unity-fullscreen-button");
-      function enterFullscreen() {
-        if (!document.fullscreenElement && document.fullscreenEnabled) {
-          container.requestFullscreen().catch(() => { fullscreen.hidden = false; });
-        }
-      }
-      fullscreen.hidden = !document.fullscreenEnabled;
-      fullscreen.onclick = enterFullscreen;
-      container.addEventListener("click", event => {
-        if (event.target !== fullscreen) enterFullscreen();
-      }, { once: true, capture: true });
       var script = document.createElement("script");
       script.src = buildUrl + "/Einfochips.loader.js";
       script.onload = function () {
@@ -81,5 +68,3 @@
     </script>
   </body>
 </html>
-
-
