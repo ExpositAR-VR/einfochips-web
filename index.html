@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eInfochips Virtual Experience Zone</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+      <div id="loading">
+        <img id="loading-logo" src="TemplateData/logo.png" alt="eInfochips">
+        <div id="loading-subtitle">Virtual Experience Zone</div>
+        <div id="loading-track"><div id="loading-fill"></div></div>
+        <div id="loading-text">Loading&hellip; 0%</div>
+      </div>
+      <div id="unity-warning"></div>
+      <div id="unity-footer">
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">eInfochips Virtual Experience Zone</div>
+      </div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var fill = document.querySelector("#loading-fill");
+      var label = document.querySelector("#loading-text");
+
+      function unityShowBanner(msg, type) {
+        var banner = document.querySelector("#unity-warning");
+        function update() { banner.style.display = banner.children.length ? "block" : "none"; }
+        var div = document.createElement("div");
+        div.textContent = msg;
+        div.className = type || "";
+        banner.appendChild(div);
+        if (type != "error") setTimeout(function () { banner.removeChild(div); update(); }, 5000);
+        update();
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/Einfochips.data",
+        frameworkUrl: buildUrl + "/Einfochips.framework.js",
+        codeUrl: buildUrl + "/Einfochips.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Exposit",
+        productName: "Einfochips(opti)",
+        productVersion: "2.0.13",
+        showBanner: unityShowBanner,
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+      } else {
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/Einfochips.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          // Unity reports 0.9 when the download is done; the rest is start-up work.
+          fill.style.width = 100 * progress + "%";
+          label.textContent = progress < 0.9
+            ? "Loading\u2026 " + Math.round(100 * progress) + "%"
+            : "Preparing the experience\u2026";
+        }).then(function (unityInstance) {
+          // Unity needs a moment to draw its first frame; keep the logo up so no blank screen shows.
+          setTimeout(function () { document.querySelector("#loading").style.display = "none"; }, 2500);
+          document.querySelector("#unity-fullscreen-button").onclick = function () { unityInstance.SetFullscreen(1); };
+        }).catch(function (message) {
+          label.textContent = "Could not start: " + message;
+        });
+      };
+      script.onerror = function () { label.textContent = "Could not load. Please check your connection and refresh."; };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
+
