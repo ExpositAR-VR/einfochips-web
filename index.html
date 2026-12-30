@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eInfochips Virtual Experience Zone</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="TemplateData/style.css?v=2">
   </head>
   <body>
-    <div id="unity-container" class="unity-desktop">
+    <div id="unity-container">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="loading">
         <img id="loading-logo" src="TemplateData/logo.png" alt="eInfochips">
@@ -17,10 +17,7 @@
         <div id="loading-text">Loading&hellip; 0%</div>
       </div>
       <div id="unity-warning"></div>
-      <div id="unity-footer">
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">eInfochips Virtual Experience Zone</div>
-      </div>
+      <button id="unity-fullscreen-button" aria-label="Fullscreen"></button>
     </div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
@@ -51,14 +48,18 @@
         showBanner: unityShowBanner,
       };
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-      } else {
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+      const container = document.getElementById("unity-container");
+      const fullscreen = document.getElementById("unity-fullscreen-button");
+      function enterFullscreen() {
+        if (!document.fullscreenElement && document.fullscreenEnabled) {
+          container.requestFullscreen().catch(() => { fullscreen.hidden = false; });
+        }
       }
-
+      fullscreen.hidden = !document.fullscreenEnabled;
+      fullscreen.onclick = enterFullscreen;
+      container.addEventListener("click", event => {
+        if (event.target !== fullscreen) enterFullscreen();
+      }, { once: true, capture: true });
       var script = document.createElement("script");
       script.src = buildUrl + "/Einfochips.loader.js";
       script.onload = function () {
@@ -71,7 +72,6 @@
         }).then(function (unityInstance) {
           // Unity needs a moment to draw its first frame; keep the logo up so no blank screen shows.
           setTimeout(function () { document.querySelector("#loading").style.display = "none"; }, 2500);
-          document.querySelector("#unity-fullscreen-button").onclick = function () { unityInstance.SetFullscreen(1); };
         }).catch(function (message) {
           label.textContent = "Could not start: " + message;
         });
@@ -81,4 +81,5 @@
     </script>
   </body>
 </html>
+
 

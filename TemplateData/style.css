@@ -1,18 +1,14 @@
-body { padding: 0; margin: 0; background: #f4f6f8; font-family: Arial, Helvetica, sans-serif }
-#unity-container { position: absolute }
-#unity-container.unity-desktop { left: 50%; top: 50%; transform: translate(-50%, -50%) }
-#unity-container.unity-mobile { position: fixed; width: 100%; height: 100% }
-#unity-canvas { background: #ffffff; display: block }
-.unity-mobile #unity-canvas { width: 100%; height: 100% }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: Arial, Helvetica, sans-serif }
+#unity-container { position: fixed; inset: 0; background: white }
+#unity-canvas { display: block; width: 100%; height: 100% }
+#unity-fullscreen-button { position: absolute; right: 0; top: 50%; transform: translateY(-50%); cursor: pointer; border: none; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center; opacity: .65 }
+#unity-fullscreen-button:hover { opacity: 1 }
+#unity-container:fullscreen #unity-fullscreen-button { display: none }
 #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 320px; text-align: center; color: #24292F }
 #loading-logo { width: 240px }
 #loading-subtitle { font-size: 18px; margin-top: 16px }
 #loading-track { height: 6px; margin-top: 24px; border-radius: 3px; background: #d0d7de; overflow: hidden }
 #loading-fill { width: 0; height: 100%; background: #004b79; transition: width .2s }
 #loading-text { margin-top: 12px; font-size: 14px }
-#unity-footer { height: 38px }
-.unity-mobile #unity-footer { display: none }
-#unity-build-title { float: right; margin-right: 10px; line-height: 38px; font-size: 16px; color: #24292F }
-#unity-fullscreen-button { cursor: pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center }
 #unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: #fff; padding: 10px; display: none }
 #unity-warning .error { color: #b00020 }
