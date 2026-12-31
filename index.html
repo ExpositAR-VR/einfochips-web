@@ -37,9 +37,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Einfochips.data",
-        frameworkUrl: buildUrl + "/Einfochips.framework.js",
-        codeUrl: buildUrl + "/Einfochips.wasm",
+        dataUrl: buildUrl + "/Einfochips.data?v=c4112de4e62a",
+        frameworkUrl: buildUrl + "/Einfochips.framework.js?v=db61b7fae0ea",
+        codeUrl: buildUrl + "/Einfochips.wasm?v=310ee88cfe6d",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Exposit",
         productName: "Einfochips(opti)",
@@ -48,7 +48,7 @@
       };
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/Einfochips.loader.js";
+      script.src = buildUrl + "/Einfochips.loader.js?v=4d96d28fab9d";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           // Unity reports 0.9 when the download is done; the rest is start-up work.
